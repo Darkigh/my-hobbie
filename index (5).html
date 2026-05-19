@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darkigh — Taha Mohamed's Gaming World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon: #00FFB2;
+    --neon2: #FF2D78;
+    --dark: #060810;
+    --dark2: #0D1117;
+    --dark3: #131924;
+    --card: #111827;
+    --border: rgba(0,255,178,0.15);
+    --text: #E8EEF4;
+    --muted: #7A8699;
+    --accent: #FF2D78;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(6,8,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 3px;
+    color: var(--neon);
+    text-shadow: 0 0 20px rgba(0,255,178,0.5);
+    cursor: pointer;
+  }
+
+  .nav-logo span { color: var(--neon2); }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--neon);
+    border-color: var(--border);
+    background: rgba(0,255,178,0.05);
+  }
+
+  /* PAGES */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 64px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── PAGE 1: HOME ─── */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4rem 2.5rem 4rem 4rem;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,255,178,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 30%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,45,120,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: var(--neon);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 30px; height: 1px;
+    background: var(--neon);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .line2 { color: var(--neon); }
+  .hero h1 .line3 { color: var(--neon2); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--neon);
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #00e09e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,255,178,0.3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* Hero visual side */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .controller-art {
+    font-size: 9rem;
+    text-align: center;
+    filter: drop-shadow(0 0 40px rgba(0,255,178,0.3));
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-18px) rotate(3deg); }
+  }
+
+  .glow-ring {
+    position: absolute;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,255,178,0.2);
+    animation: pulse-ring 3s ease-in-out infinite;
+  }
+
+  .glow-ring:nth-child(2) {
+    width: 360px; height: 360px;
+    border-color: rgba(255,45,120,0.1);
+    animation-delay: 1s;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--neon);
+    letter-spacing: 2px;
+    line-height: 1;
+    text-shadow: 0 0 15px rgba(0,255,178,0.4);
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* Quick nav cards on home */
+  .quick-nav {
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .qnav-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .qnav-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--neon);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s;
+  }
+
+  .qnav-card:hover::before { transform: scaleY(1); }
+
+  .qnav-card:hover {
+    border-color: rgba(0,255,178,0.3);
+    transform: translateY(-4px);
+    background: #141d2b;
+  }
+
+  .qnav-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .qnav-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .qnav-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── PAGE 2: FAVORITE GAMES ─── */
+  .page-header {
+    padding: 4rem 4rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--neon);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .page-tag::before {
+    content: '//';
+    opacity: 0.5;
+  }
+
+  .page-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+
+  .page-header p {
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    max-width: 600px;
+    line-height: 1.65;
+  }
+
+  .games-grid {
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .game-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .game-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+
+  .game-thumb {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .game-thumb.action { background: linear-gradient(135deg, #1a0a1e 0%, #2d0b3e 100%); }
+  .game-thumb.rpg { background: linear-gradient(135deg, #0a1a10 0%, #0b3322 100%); }
+  .game-thumb.fps { background: linear-gradient(135deg, #1a1000 0%, #3e1f0b 100%); }
+  .game-thumb.open { background: linear-gradient(135deg, #00060a 0%, #001f3e 100%); }
+  .game-thumb.strategy { background: linear-gradient(135deg, #1a1520 0%, #1e0b3e 100%); }
+  .game-thumb.horror { background: linear-gradient(135deg, #0a0000 0%, #2d0000 100%); }
+
+  .game-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(0,255,178,0.15);
+    color: var(--neon);
+    border: 1px solid rgba(0,255,178,0.3);
+  }
+
+  .game-info {
+    padding: 1.25rem;
+  }
+
+  .game-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.35rem;
+  }
+
+  .game-genre {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--neon2);
+    margin-bottom: 0.6rem;
+  }
+
+  .game-info p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 0.85rem;
+  }
+
+  .stars {
+    color: #FFB800;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+  }
+
+  /* ─── PAGE 3: GAMING SETUP ─── */
+  .setup-layout {
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .setup-visual {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .setup-visual::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon), var(--neon2));
+  }
+
+  .setup-desk {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(0,255,178,0.2));
+  }
+
+  .setup-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .spec-item {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.25s;
+  }
+
+  .spec-item:hover {
+    border-color: var(--border);
+    background: #141d2b;
+  }
+
+  .spec-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    width: 48px;
+    text-align: center;
+  }
+
+  .spec-details { flex: 1; }
+
+  .spec-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .spec-value {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .spec-bar-wrap {
+    margin-top: 0.4rem;
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .spec-bar {
+    height: 100%;
+    background: var(--neon);
+    border-radius: 2px;
+  }
+
+  /* ─── PAGE 4: GAME GENRES ─── */
+  .genres-grid {
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .genre-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    transition: all 0.3s;
+  }
+
+  .genre-card:hover {
+    border-color: var(--border);
+    transform: translateX(6px);
+  }
+
+  .genre-emoji {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    width: 60px;
+    text-align: center;
+  }
+
+  .genre-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.4rem;
+    color: var(--neon);
+  }
+
+  .genre-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .genre-examples {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(255,45,120,0.1);
+    color: var(--neon2);
+    border: 1px solid rgba(255,45,120,0.2);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── PAGE 5: GAMING MEMORIES ─── */
+  .timeline {
+    padding: 3rem 4rem;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 4rem;
+    top: 3rem;
+    bottom: 3rem;
+    width: 1px;
+    background: linear-gradient(180deg, var(--neon), var(--neon2), transparent);
+    margin-left: 14px;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    align-items: start;
+    padding-left: 0;
+  }
+
+  .tl-dot {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--dark2);
+    border: 2px solid var(--neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(0,255,178,0.3);
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-content {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+  }
+
+  .tl-content:hover {
+    border-color: var(--border);
+  }
+
+  .tl-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--neon);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .tl-content h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-content p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ─── PAGE 6: ABOUT ─── */
+  .about-layout {
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    position: sticky;
+    top: 80px;
+  }
+
+  .avatar {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon), var(--neon2));
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    box-shadow: 0 0 30px rgba(0,255,178,0.3);
+  }
+
+  .about-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+  }
+
+  .about-card .role {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--neon);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .badges {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(0,255,178,0.1);
+    color: var(--neon);
+    border: 1px solid rgba(0,255,178,0.25);
+    letter-spacing: 0.5px;
+  }
+
+  .about-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-content p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-content p strong {
+    color: var(--text);
+  }
+
+  .fav-list {
+    margin-top: 2rem;
+  }
+
+  .fav-list h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    color: var(--neon);
+  }
+
+  .fav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .fav-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--neon2);
+    opacity: 0.5;
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .fav-item span:last-child {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--dark2);
+  }
+
+  footer .f-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--neon);
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* PS BADGE */
+  .ps-badge {
+    background: rgba(0,70,180,0.25) !important;
+    color: #5599ff !important;
+    border: 1px solid rgba(0,70,180,0.4) !important;
+  }
+
+  .xbox-badge {
+    background: rgba(82,176,67,0.2) !important;
+    color: #52b043 !important;
+    border: 1px solid rgba(82,176,67,0.4) !important;
+  }
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--border);
+    color: var(--neon);
+  }
+
+  .filter-btn.active {
+    background: rgba(0,255,178,0.08);
+    border-color: rgba(0,255,178,0.35);
+    color: var(--neon);
+  }
+
+  .game-card.hidden {
+    display: none;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+  @media (max-width: 900px) {
+    .hero, .setup-layout, .about-layout { grid-template-columns: 1fr; }
+    .games-grid, .genres-grid { grid-template-columns: 1fr 1fr; }
+    .quick-nav { grid-template-columns: 1fr; }
+    nav { padding: 0 1.25rem; }
+    .nav-links a { font-size: 0.62rem; padding: 0.4rem 0.6rem; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 1.5rem 2rem; }
+    .hero, .page-header, .games-grid, .genres-grid, .setup-layout, .timeline, .about-layout { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .timeline::before { left: 1.5rem; }
+    .quick-nav { padding: 2rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .hero-visual { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">DARK<span>IGH</span></div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('games')">My Games</a></li>
+    <li><a href="#" onclick="showPage('setup')">Setup</a></li>
+    <li><a href="#" onclick="showPage('genres')">Genres</a></li>
+    <li><a href="#" onclick="showPage('memories')">Memories</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE 1: HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-label">Taha Mohamed · Est. Since Childhood</div>
+      <h1>
+        DARK<br>
+        <span class="line2">IGH'S</span><br>
+        <span class="line3">WORLD</span>
+      </h1>
+      <p class="hero-desc">Welcome to my personal gaming universe — I'm <strong style="color:var(--text)">Taha</strong>, known online as <strong style="color:var(--neon)">Darkigh</strong> or <strong style="color:var(--neon2)">MalcomX</strong>. This is where I share every game I've played, my setup, and the memories made along the way.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="showPage('games')">↳ See My Games</button>
+        <button class="btn btn-ghost" onclick="showPage('about')">About Me</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="controller-art">🎮</div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Years Gaming</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">160+</div>
+      <div class="stat-label">Games Played</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">13</div>
+      <div class="stat-label">Favorite Genres</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">7000+</div>
+      <div class="stat-label">Hours Spent</div>
+    </div>
+  </div>
+
+  <div class="quick-nav">
+    <div class="qnav-card" onclick="showPage('games')">
+      <div class="qnav-icon">🕹️</div>
+      <h3>Favorite Games</h3>
+      <p>My all-time top picks — the games that kept me up past midnight and never left my mind.</p>
+    </div>
+    <div class="qnav-card" onclick="showPage('setup')">
+      <div class="qnav-icon">🖥️</div>
+      <h3>My Setup</h3>
+      <p>The gear behind the gameplay — my PC specs, peripherals, and battle station configuration.</p>
+    </div>
+    <div class="qnav-card" onclick="showPage('genres')">
+      <div class="qnav-icon">📂</div>
+      <h3>Game Genres</h3>
+      <p>From action-packed FPS to slow-burn RPGs — a breakdown of the genres I love and why.</p>
+    </div>
+    <div class="qnav-card" onclick="showPage('memories')">
+      <div class="qnav-icon">💾</div>
+      <h3>Gaming Memories</h3>
+      <p>A timeline of my most memorable gaming moments — from first save files to greatest victories.</p>
+    </div>
+    <div class="qnav-card" onclick="showPage('about')">
+      <div class="qnav-icon">👾</div>
+      <h3>About Me</h3>
+      <p>The player behind the screen — who I am, how I got into gaming, and what drives my passion.</p>
+    </div>
+    <div class="qnav-card" onclick="showPage('games')">
+      <div class="qnav-icon">⭐</div>
+      <h3>Top Picks</h3>
+      <p>Currently playing, recently finished, and the games sitting in my backlog waiting to be conquered.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <p>// A personal gaming hobby website</p>
+  </footer>
+</div>
+
+<!-- PAGE 2: MY GAMES -->
+<div class="page" id="page-games">
+  <div class="page-header">
+    <div class="page-tag">Full Library · PS4/PS5 + Xbox</div>
+    <h2>GAMES I'VE PLAYED</h2>
+    <p>Every game across both my PlayStation and Xbox libraries — filter by console or series below.</p>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div style="padding: 1.5rem 4rem 0; display:flex; flex-direction:column; gap:0.85rem;">
+    <!-- Console filter -->
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+      <div style="font-family:'Space Mono',monospace; font-size:0.63rem; letter-spacing:2px; color:var(--muted); text-transform:uppercase; width:52px; flex-shrink:0;">Console</div>
+      <button class="filter-btn active" id="console-all" onclick="filterConsole('all',this)">All</button>
+      <button class="filter-btn" id="console-ps" onclick="filterConsole('ps',this)">🎮 PS4 / PS5</button>
+      <button class="filter-btn" id="console-xbox" onclick="filterConsole('xbox',this)">🟩 Xbox</button>
+    </div>
+    <!-- Series filter -->
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+      <div style="font-family:'Space Mono',monospace; font-size:0.63rem; letter-spacing:2px; color:var(--muted); text-transform:uppercase; width:52px; flex-shrink:0;">Series</div>
+      <button class="filter-btn active" id="series-all" onclick="filterSeries('all',this)">All</button>
+      <button class="filter-btn" onclick="filterSeries('elden',this)">Elden Ring</button>
+      <button class="filter-btn" onclick="filterSeries('souls',this)">Dark Souls</button>
+      <button class="filter-btn" onclick="filterSeries('dmc',this)">DMC</button>
+      <button class="filter-btn" onclick="filterSeries('nightmare',this)">Little Nightmares</button>
+      <button class="filter-btn" onclick="filterSeries('hades',this)">Hades</button>
+      <button class="filter-btn" onclick="filterSeries('halo',this)">Halo</button>
+      <button class="filter-btn" onclick="filterSeries('ninja',this)">Ninja Gaiden</button>
+      <button class="filter-btn" onclick="filterSeries('diablo',this)">Diablo</button>
+      <button class="filter-btn" onclick="filterSeries('nfs',this)">Need for Speed</button>
+    </div>
+  </div>
+
+  <!-- ── PS4 / PS5 SECTION ── -->
+  <div class="console-section" id="section-ps">
+    <div style="padding: 2rem 4rem 0.75rem; display:flex; align-items:center; gap:1rem;">
+      <div style="font-size:1.4rem;">🎮</div>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:3px; color:var(--neon);">PS4 / PS5</div>
+        <div style="font-family:'Space Mono',monospace; font-size:0.63rem; color:var(--muted); letter-spacing:1.5px;">14 GAMES</div>
+      </div>
+      <div style="flex:1; height:1px; background:linear-gradient(90deg,var(--border),transparent);"></div>
+    </div>
+    <div class="games-grid" id="grid-ps">
+
+      <div class="game-card" data-series="other" data-console="ps">
+        <div class="game-thumb fps" style="background:linear-gradient(135deg,#001a33,#003366);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>🎯
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Team Shooter</div>
+          <h3>Overwatch</h3>
+          <p>Hero-based multiplayer — fast-paced team fights where picking the right hero makes all the difference.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="elden" data-console="ps">
+        <div class="game-thumb rpg" style="background:linear-gradient(135deg,#0a1a10,#0b3322);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>🌑
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action RPG · FromSoftware</div>
+          <h3>Elden Ring</h3>
+          <p>An open-world Soulslike set in the Lands Between — brutal, breathtaking, and endlessly rewarding to master.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="elden" data-console="ps">
+        <div class="game-thumb rpg" style="background:linear-gradient(135deg,#0d0a1a,#1e0b3e);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>🌙
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action RPG · FromSoftware</div>
+          <h3>Elden Ring: Nightreign</h3>
+          <p>A standalone co-op spin-off — roguelite structure with condensed, high-pressure sessions in the Lands Between.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="nightmare" data-console="ps">
+        <div class="game-thumb horror" style="background:linear-gradient(135deg,#0a0505,#1f0b0b);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>🕯️
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Puzzle Platformer · Horror</div>
+          <h3>Little Nightmares</h3>
+          <p>A dark puzzle platformer where Six navigates a grotesque ship of monsters. Pure atmosphere.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="nightmare" data-console="ps">
+        <div class="game-thumb horror" style="background:linear-gradient(135deg,#050a0a,#0b1f20);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>👁️
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Puzzle Platformer · Horror</div>
+          <h3>Little Nightmares II</h3>
+          <p>A bigger, scarier sequel with a new protagonist Mono and an ending that hits devastatingly hard.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="nightmare" data-console="ps">
+        <div class="game-thumb horror" style="background:linear-gradient(135deg,#0a0a05,#1f1a0b);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>🌀
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Puzzle Platformer · Horror</div>
+          <h3>Little Nightmares III</h3>
+          <p>Co-op introduced for the first time — two new kids exploring a strange, dread-filled world.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="dmc" data-console="ps">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#1a0000,#3e0b0b);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>😈
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Hack & Slash · Capcom</div>
+          <h3>Devil May Cry</h3>
+          <p>The original that started it all — Dante, demons, and stylish combat that defined an entire genre.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="dmc" data-console="ps">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#1a0a00,#3e1a0b);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>🗡️
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Hack & Slash · Capcom</div>
+          <h3>Devil May Cry 2</h3>
+          <p>The controversial sequel — a quieter, darker Dante. Not the fan favorite, but part of the journey.</p>
+          <div class="stars">★★★☆☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="dmc" data-console="ps">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#1a0000,#2d0530);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>🔥
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Hack & Slash · Capcom</div>
+          <h3>Devil May Cry 3</h3>
+          <p>The best in the series — a young Dante at his peak. Boss fights, style system, legendary soundtrack.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="hades" data-console="ps">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#1a0010,#3e0b25);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>⚡
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Roguelite · Supergiant Games</div>
+          <h3>Hades</h3>
+          <p>Escape the Underworld — addictive roguelite combat wrapped in rich Greek mythology and incredible writing.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="hades" data-console="ps">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#1a1500,#3e3000);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>🌙
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Roguelite · Supergiant Games</div>
+          <h3>Hades II</h3>
+          <p>Melinoë takes center stage — more weapons, more gods, more depth. Everything amplified further.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="souls" data-console="ps">
+        <div class="game-thumb rpg" style="background:linear-gradient(135deg,#0d0d0d,#1a1010);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>🔥
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action RPG · FromSoftware</div>
+          <h3>Dark Souls</h3>
+          <p>Where it all began — the world of Lordran, punishing difficulty, lore told through item descriptions.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="souls" data-console="ps">
+        <div class="game-thumb rpg" style="background:linear-gradient(135deg,#0d0d14,#101a24);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>⚰️
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action RPG · FromSoftware</div>
+          <h3>Dark Souls II</h3>
+          <p>The most different entry — new mechanics, huge build variety, and a melancholic atmosphere all its own.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="souls" data-console="ps">
+        <div class="game-thumb rpg" style="background:linear-gradient(135deg,#140d0d,#241010);">
+          <div class="game-badge ps-badge">PS4 / PS5</div>💀
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action RPG · FromSoftware</div>
+          <h3>Dark Souls III</h3>
+          <p>The grand finale — fast, aggressive combat and a bittersweet send-off to the Age of Fire.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── XBOX SECTION ── -->
+  <div class="console-section" id="section-xbox">
+    <div style="padding: 2rem 4rem 0.75rem; display:flex; align-items:center; gap:1rem;">
+      <div style="font-size:1.4rem;">🟩</div>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:3px; color:#52b043;">XBOX</div>
+        <div style="font-family:'Space Mono',monospace; font-size:0.63rem; color:var(--muted); letter-spacing:1.5px;">13 GAMES</div>
+      </div>
+      <div style="flex:1; height:1px; background:linear-gradient(90deg,rgba(82,176,67,0.3),transparent);"></div>
+    </div>
+    <div class="games-grid" id="grid-xbox">
+
+      <div class="game-card" data-series="halo" data-console="xbox">
+        <div class="game-thumb fps" style="background:linear-gradient(135deg,#001233,#003355);">
+          <div class="game-badge xbox-badge">Xbox</div>🪖
+        </div>
+        <div class="game-info">
+          <div class="game-genre">FPS · Bungie / 343 Industries</div>
+          <h3>Halo: Combat Evolved</h3>
+          <p>The game that put Xbox on the map — Master Chief, the Flood, and one of the greatest FPS campaigns ever made.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="halo" data-console="xbox">
+        <div class="game-thumb fps" style="background:linear-gradient(135deg,#001a3a,#003060);">
+          <div class="game-badge xbox-badge">Xbox</div>🔵
+        </div>
+        <div class="game-info">
+          <div class="game-genre">FPS · Bungie</div>
+          <h3>Halo 2</h3>
+          <p>Dual protagonists, a shocking story twist, and online multiplayer that changed gaming. A landmark sequel.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="halo" data-console="xbox">
+        <div class="game-thumb fps" style="background:linear-gradient(135deg,#001540,#00245a);">
+          <div class="game-badge xbox-badge">Xbox</div>🌌
+        </div>
+        <div class="game-info">
+          <div class="game-genre">FPS · Bungie</div>
+          <h3>Halo 3</h3>
+          <p>The legendary trilogy closer — cinematic finale, epic battles, and co-op that made for unforgettable nights.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="halo" data-console="xbox">
+        <div class="game-thumb fps" style="background:linear-gradient(135deg,#001828,#002a40);">
+          <div class="game-badge xbox-badge">Xbox</div>⚔️
+        </div>
+        <div class="game-info">
+          <div class="game-genre">FPS · 343 Industries</div>
+          <h3>Halo 5: Guardians</h3>
+          <p>A bigger, more ambitious Halo — controversial story, but the multiplayer and Warzone mode impressed.</p>
+          <div class="stars">★★★☆☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="other" data-console="xbox">
+        <div class="game-thumb rpg" style="background:linear-gradient(135deg,#0a1500,#1a3300);">
+          <div class="game-badge xbox-badge">Xbox</div>🦋
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Platformer · Moon Studios</div>
+          <h3>Ori and the Will of the Wisps</h3>
+          <p>One of the most beautiful games ever made — fluid movement, a breathtaking world, and a story that genuinely moves you.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="other" data-console="xbox">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#1a1010,#330808);">
+          <div class="game-badge xbox-badge">Xbox</div>🤥
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action RPG · Neowiz</div>
+          <h3>Lies of P</h3>
+          <p>Pinocchio meets Bloodborne — dark, stylish Soulslike set in a crumbling Belle Époque city full of puppet horrors.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="diablo" data-console="xbox">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#1a0000,#2d0000);">
+          <div class="game-badge xbox-badge">Xbox</div>💀
+        </div>
+        <div class="game-info">
+          <div class="game-genre">ARPG · Blizzard</div>
+          <h3>Diablo II</h3>
+          <p>The definitive ARPG — dark gothic atmosphere, addictive loot hunting, and build depth that still holds up today.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="diablo" data-console="xbox">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#200010,#3a0020);">
+          <div class="game-badge xbox-badge">Xbox</div>🔮
+        </div>
+        <div class="game-info">
+          <div class="game-genre">ARPG · Blizzard</div>
+          <h3>Diablo III</h3>
+          <p>Smoother, faster, more accessible — controversial at launch but became a rock-solid co-op loot fest.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="diablo" data-console="xbox">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#180008,#300015);">
+          <div class="game-badge xbox-badge">Xbox</div>🩸
+        </div>
+        <div class="game-info">
+          <div class="game-genre">ARPG · Blizzard</div>
+          <h3>Diablo IV</h3>
+          <p>A return to dark roots — massive open world, brutal endgame, and one of the best-looking ARPGs ever made.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="other" data-console="xbox">
+        <div class="game-thumb rpg" style="background:linear-gradient(135deg,#0a0a1a,#10103a);">
+          <div class="game-badge xbox-badge">Xbox</div>🏔️
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Turn-Based RPG · Sandfall Interactive</div>
+          <h3>Expedition 33</h3>
+          <p>A stunning French RPG that took the world by surprise — gorgeous art, emotional story, and combat that rewards creativity.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="ninja" data-console="xbox">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#0d0a00,#1f1500);">
+          <div class="game-badge xbox-badge">Xbox</div>🥷
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action · Team Ninja</div>
+          <h3>Ninja Gaiden</h3>
+          <p>The original that redefined action games — razor-sharp combat, demanding difficulty, and Ryu Hayabusa at his debut.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="ninja" data-console="xbox">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#100d00,#241a00);">
+          <div class="game-badge xbox-badge">Xbox</div>⚡
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action · Team Ninja</div>
+          <h3>Ninja Gaiden II</h3>
+          <p>More brutal, more gory, more relentless — the combat is pushed to its absolute limit in this spectacular sequel.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="ninja" data-console="xbox">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#140a00,#2a1200);">
+          <div class="game-badge xbox-badge">Xbox</div>🌀
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action · Team Ninja</div>
+          <h3>Ninja Gaiden 3</h3>
+          <p>A more story-driven chapter — softer in tone but still an intense action experience with weight behind every kill.</p>
+          <div class="stars">★★★☆☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="ninja" data-console="xbox">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#180a00,#301500);">
+          <div class="game-badge xbox-badge">Xbox</div>🔥
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action · Team Ninja</div>
+          <h3>Ninja Gaiden 4</h3>
+          <p>The long-awaited return — new protagonist Yakumo alongside Ryu, bringing fresh energy to the iconic franchise.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="other" data-console="xbox">
+        <div class="game-thumb action" style="background:linear-gradient(135deg,#100010,#200020);">
+          <div class="game-badge xbox-badge">Xbox</div>🧠
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Action · Ninja Theory</div>
+          <h3>Hellblade: Senua's Sacrifice</h3>
+          <p>A harrowing journey into psychosis — audio design like no other, deeply personal, and impossible to forget.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="other" data-console="xbox">
+        <div class="game-thumb rpg" style="background:linear-gradient(135deg,#001a0a,#003318);">
+          <div class="game-badge xbox-badge">Xbox</div>⚓
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Survival Sandbox · Iron Gate</div>
+          <h3>Valheim</h3>
+          <p>Viking survival done right — building longhouses, sailing seas, and slaying Norse gods with friends is endlessly satisfying.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="other" data-console="xbox">
+        <div class="game-thumb fps" style="background:linear-gradient(135deg,#1a0010,#330520);">
+          <div class="game-badge xbox-badge">Xbox</div>🌆
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Open World Shooter · Insomniac</div>
+          <h3>Sunset Overdrive</h3>
+          <p>Neon, chaotic, and wildly creative — a fast-moving open-world shooter that never takes itself seriously.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="other" data-console="xbox">
+        <div class="game-thumb rpg" style="background:linear-gradient(135deg,#000a1a,#001533);">
+          <div class="game-badge xbox-badge">Xbox</div>🐛
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Puzzle Adventure · Geometric Interactive</div>
+          <h3>Cocoon</h3>
+          <p>A mind-bending puzzle gem — worlds within worlds, zero dialogue, pure environmental storytelling at its finest.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="other" data-console="xbox">
+        <div class="game-thumb fps" style="background:linear-gradient(135deg,#001520,#002840);">
+          <div class="game-badge xbox-badge">Xbox</div>🚀
+        </div>
+        <div class="game-info">
+          <div class="game-genre">FPS MMO · Bungie</div>
+          <h3>Destiny 2</h3>
+          <p>Hundreds of hours of strikes, raids, and loot — few shooters match Destiny 2's gunplay and world-building depth.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="nfs" data-console="xbox">
+        <div class="game-thumb fps" style="background:linear-gradient(135deg,#1a0500,#330a00);">
+          <div class="game-badge xbox-badge">Xbox</div>🏎️
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Racing · Criterion / EA</div>
+          <h3>Need for Speed: Unbound</h3>
+          <p>Fresh art style, excellent car culture soundtrack, and tight police chases — one of the best NFS entries in years.</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+
+      <div class="game-card" data-series="nfs" data-console="xbox">
+        <div class="game-thumb fps" style="background:linear-gradient(135deg,#1a0800,#330f00);">
+          <div class="game-badge xbox-badge">Xbox</div>🚓
+        </div>
+        <div class="game-info">
+          <div class="game-genre">Racing · Criterion / EA</div>
+          <h3>Need for Speed: Most Wanted</h3>
+          <p>The classic that defined a generation — becoming the most wanted racer in Rockport is still pure gaming joy.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COUNT BAR -->
+  <div style="padding: 0.5rem 4rem 1.5rem;">
+    <div style="font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--muted); letter-spacing:1px;">
+      // Showing <span id="game-count">35</span> of 35 total games
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <p>// 14 PS4/PS5 + 21 Xbox = 35 games total</p>
+  </footer>
+</div>
+
+<!-- PAGE 3: SETUP -->
+<div class="page" id="page-setup">
+  <div class="page-header">
+    <div class="page-tag">Battle Station</div>
+    <h2>MY GAMING SETUP</h2>
+    <p>The hardware and peripherals that power my gaming experience — built for performance, optimized for comfort.</p>
+  </div>
+
+  <div class="setup-layout">
+    <div class="setup-visual">
+      <div class="setup-desk">🖥️</div>
+      <h3 style="font-family: 'Bebas Neue'; font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 0.5rem;">THE BATTLE STATION</h3>
+      <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.6;">A carefully assembled rig designed to handle any game at max settings. Every component chosen for the perfect gaming experience.</p>
+      <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,255,178,0.05); border: 1px solid var(--border); border-radius: 8px;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; color: var(--neon); text-transform: uppercase; margin-bottom: 0.5rem;">System Status</div>
+        <div style="font-size: 0.85rem; color: var(--text);">🟢 Online — Ready to play</div>
+      </div>
+    </div>
+
+    <div class="setup-specs">
+      <div class="spec-item">
+        <div class="spec-icon">💻</div>
+        <div class="spec-details">
+          <div class="spec-name">CPU</div>
+          <div class="spec-value">AMD Ryzen 9 7900X3D</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 95%"></div></div>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon">🎨</div>
+        <div class="spec-details">
+          <div class="spec-name">GPU</div>
+          <div class="spec-value">NVIDIA RTX 4080 Super</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 90%; background: var(--neon2);"></div></div>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon">⚡</div>
+        <div class="spec-details">
+          <div class="spec-name">RAM</div>
+          <div class="spec-value">32GB DDR5 6000MHz</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 88%"></div></div>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon">💾</div>
+        <div class="spec-details">
+          <div class="spec-name">Storage</div>
+          <div class="spec-value">2TB Samsung 990 Pro NVMe</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 85%; background: #FF9B00;"></div></div>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon">🖥️</div>
+        <div class="spec-details">
+          <div class="spec-name">Monitor</div>
+          <div class="spec-value">27" LG OLED 1440p 240Hz</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 98%"></div></div>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon">⌨️</div>
+        <div class="spec-details">
+          <div class="spec-name">Keyboard</div>
+          <div class="spec-value">Keychron Q1 — Holy Pandas</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 82%; background: var(--neon2);"></div></div>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon">🖱️</div>
+        <div class="spec-details">
+          <div class="spec-name">Mouse</div>
+          <div class="spec-value">Logitech G Pro X Superlight 2</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 92%"></div></div>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon">🎧</div>
+        <div class="spec-details">
+          <div class="spec-name">Headset</div>
+          <div class="spec-value">Beyerdynamic DT 990 Pro</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 87%; background: var(--neon);"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <p>// Setup optimized for performance &amp; comfort</p>
+  </footer>
+</div>
+
+<!-- PAGE 4: GENRES -->
+<div class="page" id="page-genres">
+  <div class="page-header">
+    <div class="page-tag">What I Play</div>
+    <h2>GAME GENRES</h2>
+    <p>A breakdown of the genres I love — each one offers a completely different kind of experience and challenge.</p>
+  </div>
+
+  <div class="genres-grid">
+    <div class="genre-card">
+      <div class="genre-emoji">⚔️</div>
+      <div>
+        <h3>Action RPG</h3>
+        <p>My favorite genre — blending intense combat with deep progression systems and rich storytelling. Nothing beats leveling up a character you've invested dozens of hours into.</p>
+        <div class="genre-examples">
+          <span class="tag">Elden Ring</span>
+          <span class="tag">The Witcher 3</span>
+          <span class="tag">Dark Souls</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="genre-card">
+      <div class="genre-emoji">🔫</div>
+      <div>
+        <h3>First Person Shooter</h3>
+        <p>Pure reflex-driven fun — the genre that tests raw aim, positioning, and game sense. Whether competitive or story-driven, FPS games always deliver incredible tension.</p>
+        <div class="genre-examples">
+          <span class="tag">CS2</span>
+          <span class="tag">Valorant</span>
+          <span class="tag">Halo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="genre-card">
+      <div class="genre-emoji">🌍</div>
+      <div>
+        <h3>Open World</h3>
+        <p>Freedom to explore massive, living worlds at your own pace. The best open-world games feel like real places with stories happening whether or not you're watching.</p>
+        <div class="genre-examples">
+          <span class="tag">RDR2</span>
+          <span class="tag">GTA V</span>
+          <span class="tag">Breath of the Wild</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="genre-card">
+      <div class="genre-emoji">🏰</div>
+      <div>
+        <h3>Strategy</h3>
+        <p>The genre that rewards patience and planning over reflexes. Turn-based and real-time strategy games scratch a completely different itch — pure mental chess.</p>
+        <div class="genre-examples">
+          <span class="tag">Civilization VI</span>
+          <span class="tag">StarCraft II</span>
+          <span class="tag">XCOM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="genre-card">
+      <div class="genre-emoji">👁️</div>
+      <div>
+        <h3>Survival Horror</h3>
+        <p>Nothing compares to the heart-pounding dread of a well-crafted horror game. The mix of limited resources, atmosphere, and tension creates a completely unique experience.</p>
+        <div class="genre-examples">
+          <span class="tag">RE4 Remake</span>
+          <span class="tag">Silent Hill 2</span>
+          <span class="tag">Outlast</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="genre-card">
+      <div class="genre-emoji">🏎️</div>
+      <div>
+        <h3>Racing / Sports</h3>
+        <p>When I need something lighter — pure arcade fun or hyper-realistic simulation. Racing games are the perfect palate cleanser between heavy story-driven experiences.</p>
+        <div class="genre-examples">
+          <span class="tag">Forza Horizon 5</span>
+          <span class="tag">F1 24</span>
+          <span class="tag">Gran Turismo 7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <p>// 6 genres, endless hours of content</p>
+  </footer>
+</div>
+
+<!-- PAGE 5: MEMORIES -->
+<div class="page" id="page-memories">
+  <div class="page-header">
+    <div class="page-tag">Save File</div>
+    <h2>GAMING MEMORIES</h2>
+    <p>Every gamer has moments that stick — the bosses defeated, the worlds explored, the hours lost to something magical. Here are mine.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-dot">🕹️</div>
+      <div class="tl-content">
+        <div class="tl-year">// The Beginning · Age 7</div>
+        <h3>MY FIRST CONSOLE — THE PS2</h3>
+        <p>I was 7 years old when I got my first PlayStation 2. The moment that controller was in my hands, something clicked that never went away. Those early sessions staring at a TV screen, wide-eyed at worlds I'd never imagined — that PS2 didn't just start a hobby, it started everything.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-dot">🌍</div>
+      <div class="tl-content">
+        <div class="tl-year">// Discovery</div>
+        <h3>ASSASSIN'S CREED — MY FIRST OPEN WORLD</h3>
+        <p>Assassin's Creed 1 was the game that broke my brain in the best way. Climbing the tallest tower in Damascus and looking out at the entire city stretched below me — I could go anywhere. That sense of freedom and scale was something I had never felt in a game before, and it completely changed what I looked for in every game after.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-dot">⚔️</div>
+      <div class="tl-content">
+        <div class="tl-year">// The Challenge · Age 13</div>
+        <h3>DARK SOULS 1 — BEATEN IN ONE MONTH</h3>
+        <p>I was 13 years old when I picked up Dark Souls 1. No guides, no hand-holding — just me, the game, and pure frustration. Boss after boss, death after death, I refused to quit. One month later, I had beaten it. No gaming achievement before or since has felt as earned as that one. It taught me that patience and persistence can overcome anything.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-dot">🏆</div>
+      <div class="tl-content">
+        <div class="tl-year">// The Competitive Phase</div>
+        <h3>RANKING UP IN CS:GO</h3>
+        <p>Grinding ranked matches, learning smokes, communicating callouts with strangers who became temporary best friends. Hitting a new rank felt like a real achievement — competitive gaming taught me focus, teamwork, and how to handle losing gracefully.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-dot">💎</div>
+      <div class="tl-content">
+        <div class="tl-year">// The Masterpiece</div>
+        <h3>RED DEAD REDEMPTION 2 — A DIFFERENT KIND OF GAME</h3>
+        <p>No game has ever made me feel the way RDR2 did. Sitting by a campfire in the rain, watching Arthur Morgan look at the stars — it wasn't just a game, it was a novel. I finished it in silence and thought about it for weeks.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-dot">🚀</div>
+      <div class="tl-content">
+        <div class="tl-year">// Now</div>
+        <h3>ALWAYS LEVELING UP</h3>
+        <p>Gaming continues to evolve — and so does my appreciation for it. New technologies, new storytelling methods, indie gems, and massive AAA spectacles. The backlog keeps growing, and I wouldn't have it any other way.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <p>// A timeline of unforgettable moments</p>
+  </footer>
+</div>
+
+<!-- PAGE 6: ABOUT -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <div class="page-tag">Player Profile</div>
+    <h2>ABOUT ME</h2>
+    <p>The person behind the screen — who I am, how gaming became a passion, and what it means to me.</p>
+  </div>
+
+  <div class="about-layout">
+    <div class="about-card">
+      <div class="avatar">🎮</div>
+      <h3>TAHA MOHAMED</h3>
+      <div class="role">Hobbyist Gamer</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem; margin: 0.75rem 0 1rem;">
+        <div style="font-family:'Space Mono',monospace; font-size:0.68rem; background:rgba(0,255,178,0.07); border:1px solid rgba(0,255,178,0.2); border-radius:5px; padding:0.5rem 0.85rem; color:var(--neon); letter-spacing:1px;">
+          🎮 <span style="color:var(--muted);">PSN / Xbox ID:</span> &nbsp;Darkigh
+        </div>
+        <div style="font-family:'Space Mono',monospace; font-size:0.68rem; background:rgba(255,45,120,0.07); border:1px solid rgba(255,45,120,0.2); border-radius:5px; padding:0.5rem 0.85rem; color:var(--neon2); letter-spacing:1px;">
+          👾 <span style="color:var(--muted);">Alt ID:</span> &nbsp;MalcomX
+        </div>
+      </div>
+      <p>Passionate about gaming since childhood. Explorer of virtual worlds, collector of experiences, and forever chasing that next great story.</p>
+      <div class="badges">
+        <span class="badge">PS4 / PS5</span>
+        <span class="badge">Xbox</span>
+        <span class="badge">Soulslike Fan</span>
+        <span class="badge">Night Owl Gamer</span>
+        <span class="badge">Completionist</span>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <h2>THE STORY BEHIND THE SCREEN</h2>
+      <p>Hey, I'm <strong>Taha Mohamed</strong> — known online as <strong>Darkigh</strong> (or <strong>MalcomX</strong> depending on where you find me). Gaming has been a part of my life for as long as I can remember, and this site is my corner of the internet to show that off.</p>
+      <p>I play across both <strong>PlayStation and Xbox</strong> — 35 games and counting. From the brutal challenge of Dark Souls to the quiet dread of Little Nightmares, from Halo's legendary campaign to the chaotic streets of Need for Speed — I love it all.</p>
+      <p>This website is my way of documenting and sharing that passion — a personal archive of every game I've played, the memories I've made, and the worlds I've explored.</p>
+      <p>I'm drawn especially to <strong>Soulslike games and dark atmospheric titles</strong>. If a game punishes you, makes you feel something, or builds a world you can get lost in — that's my kind of game.</p>
+
+      <div class="fav-list">
+        <h3>QUICK FACTS</h3>
+        <div class="fav-item">
+          <div class="fav-num">01</div>
+          <span>🌙</span>
+          <span>I do most of my gaming late at night when everything is quiet</span>
+        </div>
+        <div class="fav-item">
+          <div class="fav-num">02</div>
+          <span>📖</span>
+          <span>I read lore wikis even for games I haven't played yet</span>
+        </div>
+        <div class="fav-item">
+          <div class="fav-num">03</div>
+          <span>🎵</span>
+          <span>Game soundtracks are a significant part of my daily playlist</span>
+        </div>
+        <div class="fav-item">
+          <div class="fav-num">04</div>
+          <span>💀</span>
+          <span>I always choose the hardest difficulty on the second playthrough</span>
+        </div>
+        <div class="fav-item">
+          <div class="fav-num">05</div>
+          <span>🗺️</span>
+          <span>I explore every corner of a map before touching the main quest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <p>// Thanks for visiting my gaming hobby site</p>
+  </footer>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+    const page = document.getElementById('page-' + id);
+    if (page) {
+      page.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const pageIndex = ['home','games','setup','genres','memories','about'].indexOf(id);
+    if (navLinks[pageIndex]) navLinks[pageIndex].classList.add('active');
+
+    return false;
+  }
+
+  document.querySelectorAll('.nav-links a').forEach((link, i) => {
+    link.addEventListener('click', (e) => { e.preventDefault(); });
+  });
+
+  let activeConsole = 'all';
+  let activeSeries = 'all';
+
+  function filterConsole(val, btn) {
+    activeConsole = val;
+    document.querySelectorAll('#console-all,#console-ps,#console-xbox').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilters();
+  }
+
+  function filterSeries(val, btn) {
+    activeSeries = val;
+    document.querySelectorAll('[onclick^="filterSeries"]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const psSection = document.getElementById('section-ps');
+    const xboxSection = document.getElementById('section-xbox');
+
+    if (activeConsole === 'ps') { psSection.style.display='block'; xboxSection.style.display='none'; }
+    else if (activeConsole === 'xbox') { psSection.style.display='none'; xboxSection.style.display='block'; }
+    else { psSection.style.display='block'; xboxSection.style.display='block'; }
+
+    let count = 0;
+    document.querySelectorAll('.game-card').forEach(card => {
+      const consoleName = card.dataset.console;
+      const series = card.dataset.series;
+      const consoleOk = activeConsole === 'all' || consoleName === activeConsole;
+      const seriesOk = activeSeries === 'all' || series === activeSeries;
+      if (consoleOk && seriesOk) { card.classList.remove('hidden'); count++; }
+      else card.classList.add('hidden');
+    });
+    const el = document.getElementById('game-count');
+    if (el) el.textContent = count;
+  }
+</script>
+</body>
+</html>
