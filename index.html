@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -905,14 +905,14 @@
 <body>
 
 <nav>
-  <div class="nav-logo" onclick="showPage('home')">DARK<span>IGH</span></div>
+  <div class="nav-logo" onclick="showPage('home')">READY<span> PLAYER</span></div>
   <ul class="nav-links">
     <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
     <li><a href="#" onclick="showPage('games')">My Games</a></li>
     <li><a href="#" onclick="showPage('setup')">Setup</a></li>
     <li><a href="#" onclick="showPage('genres')">Genres</a></li>
     <li><a href="#" onclick="showPage('memories')">Memories</a></li>
-    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('about')">Contact</a></li>
   </ul>
 </nav>
 
@@ -929,7 +929,7 @@
       <p class="hero-desc">Welcome to my personal gaming universe — I'm <strong style="color:var(--text)">Taha</strong>, known online as <strong style="color:var(--neon)">Darkigh</strong> or <strong style="color:var(--neon2)">MalcomX</strong>. This is where I share every game I've played, my setup, and the memories made along the way.</p>
       <div class="hero-btns">
         <button class="btn btn-primary" onclick="showPage('games')">↳ See My Games</button>
-        <button class="btn btn-ghost" onclick="showPage('about')">About Me</button>
+        <button class="btn btn-ghost" onclick="showPage('about')">Contact Me</button>
       </div>
     </div>
     <div class="hero-visual">
@@ -978,9 +978,9 @@
       <p>A timeline of my most memorable gaming moments — from first save files to greatest victories.</p>
     </div>
     <div class="qnav-card" onclick="showPage('about')">
-      <div class="qnav-icon">👾</div>
-      <h3>About Me</h3>
-      <p>The player behind the screen — who I am, how I got into gaming, and what drives my passion.</p>
+      <div class="qnav-icon">📡</div>
+      <h3>Contact & Profiles</h3>
+      <p>Find me on PSN, Xbox, Steam, Discord and more — add me for co-op, PvP or just talking games.</p>
     </div>
     <div class="qnav-card" onclick="showPage('games')">
       <div class="qnav-icon">⭐</div>
@@ -990,7 +990,7 @@
   </div>
 
   <footer>
-    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <div class="f-logo">READY<span style="color:var(--neon2)"> PLAYER</span></div>
     <p>// A personal gaming hobby website</p>
   </footer>
 </div>
@@ -1486,7 +1486,7 @@
   </div>
 
   <footer>
-    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <div class="f-logo">READY<span style="color:var(--neon2)"> PLAYER</span></div>
     <p>// 14 PS4/PS5 + 21 Xbox = 35 games total</p>
   </footer>
 </div>
@@ -1496,53 +1496,104 @@
   <div class="page-header">
     <div class="page-tag">Battle Station</div>
     <h2>MY GAMING SETUP</h2>
-    <p>The hardware and peripherals that power my gaming experience — built for performance, optimized for comfort.</p>
+    <p>My full battle station — PS5, Xbox Series X, and all the peripherals that make the experience complete.</p>
   </div>
 
-  <div class="setup-layout">
-    <div class="setup-visual">
-      <div class="setup-desk">🖥️</div>
-      <h3 style="font-family: 'Bebas Neue'; font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 0.5rem;">THE BATTLE STATION</h3>
-      <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.6;">A carefully assembled rig designed to handle any game at max settings. Every component chosen for the perfect gaming experience.</p>
-      <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,255,178,0.05); border: 1px solid var(--border); border-radius: 8px;">
-        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; color: var(--neon); text-transform: uppercase; margin-bottom: 0.5rem;">System Status</div>
-        <div style="font-size: 0.85rem; color: var(--text);">🟢 Online — Ready to play</div>
+  <!-- CONSOLES ROW -->
+  <div style="padding: 2.5rem 4rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+
+    <!-- PS5 CARD -->
+    <div style="background:var(--card); border:1px solid rgba(0,70,180,0.3); border-radius:12px; overflow:hidden; transition:all 0.3s;" onmouseover="this.style.borderColor='rgba(0,70,180,0.6)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(0,70,180,0.3)'; this.style.transform='none'">
+      <div style="height:6px; background:linear-gradient(90deg,#003399,#5599ff);"></div>
+      <div style="padding:2rem;">
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+          <div style="font-size:3rem;">🎮</div>
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:3px; color:#5599ff; line-height:1;">PlayStation 5</div>
+            <div style="font-family:'Space Mono',monospace; font-size:0.63rem; color:var(--muted); letter-spacing:2px; text-transform:uppercase;">Sony · Next-Gen Console</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">CPU</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">AMD Zen 2 · 8-Core 3.5GHz</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">GPU</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">AMD RDNA 2 · 10.28 TFLOPS</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">RAM</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">16GB GDDR6</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">Storage</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">825GB Custom NVMe SSD</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">Output</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">4K · 120fps · Ray Tracing</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0;">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">Controller</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">DualSense · Haptic Feedback</span>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem; padding:0.75rem 1rem; background:rgba(0,70,180,0.08); border:1px solid rgba(0,70,180,0.2); border-radius:6px; font-family:'Space Mono',monospace; font-size:0.65rem; color:#5599ff; letter-spacing:1px;">
+          🟢 &nbsp;14 games played · PSN: Dark_sh75
+        </div>
       </div>
     </div>
 
+    <!-- XBOX SERIES X CARD -->
+    <div style="background:var(--card); border:1px solid rgba(82,176,67,0.3); border-radius:12px; overflow:hidden; transition:all 0.3s;" onmouseover="this.style.borderColor='rgba(82,176,67,0.6)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(82,176,67,0.3)'; this.style.transform='none'">
+      <div style="height:6px; background:linear-gradient(90deg,#1a5c15,#52b043);"></div>
+      <div style="padding:2rem;">
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+          <div style="font-size:3rem;">🟩</div>
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:3px; color:#52b043; line-height:1;">Xbox Series X</div>
+            <div style="font-family:'Space Mono',monospace; font-size:0.63rem; color:var(--muted); letter-spacing:2px; text-transform:uppercase;">Microsoft · Next-Gen Console</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">CPU</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">AMD Zen 2 · 8-Core 3.8GHz</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">GPU</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">AMD RDNA 2 · 12 TFLOPS</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">RAM</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">16GB GDDR6</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">Storage</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">1TB Custom NVMe SSD</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">Output</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">4K · 120fps · Ray Tracing</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0;">
+            <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">Controller</span>
+            <span style="font-size:0.85rem; color:var(--text); font-weight:500;">Xbox Wireless Controller</span>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem; padding:0.75rem 1rem; background:rgba(82,176,67,0.08); border:1px solid rgba(82,176,67,0.2); border-radius:6px; font-family:'Space Mono',monospace; font-size:0.65rem; color:#52b043; letter-spacing:1px;">
+          🟢 &nbsp;21 games played · GT: dreakevill
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SHARED PERIPHERALS -->
+  <div style="padding: 2rem 4rem 0;">
+    <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:3px; color:var(--neon); padding-bottom:0.75rem; border-bottom:1px solid var(--border); margin-bottom:1.25rem;">PERIPHERALS & GEAR</div>
     <div class="setup-specs">
-      <div class="spec-item">
-        <div class="spec-icon">💻</div>
-        <div class="spec-details">
-          <div class="spec-name">CPU</div>
-          <div class="spec-value">AMD Ryzen 9 7900X3D</div>
-          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 95%"></div></div>
-        </div>
-      </div>
-      <div class="spec-item">
-        <div class="spec-icon">🎨</div>
-        <div class="spec-details">
-          <div class="spec-name">GPU</div>
-          <div class="spec-value">NVIDIA RTX 4080 Super</div>
-          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 90%; background: var(--neon2);"></div></div>
-        </div>
-      </div>
-      <div class="spec-item">
-        <div class="spec-icon">⚡</div>
-        <div class="spec-details">
-          <div class="spec-name">RAM</div>
-          <div class="spec-value">32GB DDR5 6000MHz</div>
-          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 88%"></div></div>
-        </div>
-      </div>
-      <div class="spec-item">
-        <div class="spec-icon">💾</div>
-        <div class="spec-details">
-          <div class="spec-name">Storage</div>
-          <div class="spec-value">2TB Samsung 990 Pro NVMe</div>
-          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 85%; background: #FF9B00;"></div></div>
-        </div>
-      </div>
       <div class="spec-item">
         <div class="spec-icon">🖥️</div>
         <div class="spec-details">
@@ -1552,11 +1603,19 @@
         </div>
       </div>
       <div class="spec-item">
+        <div class="spec-icon">🎧</div>
+        <div class="spec-details">
+          <div class="spec-name">Headset</div>
+          <div class="spec-value">Beyerdynamic DT 990 Pro</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 87%; background: var(--neon2);"></div></div>
+        </div>
+      </div>
+      <div class="spec-item">
         <div class="spec-icon">⌨️</div>
         <div class="spec-details">
           <div class="spec-name">Keyboard</div>
           <div class="spec-value">Keychron Q1 — Holy Pandas</div>
-          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 82%; background: var(--neon2);"></div></div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 82%; background: var(--neon);"></div></div>
         </div>
       </div>
       <div class="spec-item">
@@ -1568,19 +1627,19 @@
         </div>
       </div>
       <div class="spec-item">
-        <div class="spec-icon">🎧</div>
+        <div class="spec-icon">📡</div>
         <div class="spec-details">
-          <div class="spec-name">Headset</div>
-          <div class="spec-value">Beyerdynamic DT 990 Pro</div>
-          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 87%; background: var(--neon);"></div></div>
+          <div class="spec-name">Connection</div>
+          <div class="spec-value">Wired Ethernet · Low Latency</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width: 95%; background: var(--neon2);"></div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <footer>
-    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
-    <p>// Setup optimized for performance &amp; comfort</p>
+  <footer style="margin-top:2.5rem;">
+    <div class="f-logo">READY<span style="color:var(--neon2)"> PLAYER</span></div>
+    <p>// PS5 + Xbox Series X · Full next-gen setup</p>
   </footer>
 </div>
 
@@ -1673,7 +1732,7 @@
   </div>
 
   <footer>
-    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <div class="f-logo">READY<span style="color:var(--neon2)"> PLAYER</span></div>
     <p>// 6 genres, endless hours of content</p>
   </footer>
 </div>
@@ -1743,7 +1802,7 @@
   </div>
 
   <footer>
-    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
+    <div class="f-logo">READY<span style="color:var(--neon2)"> PLAYER</span></div>
     <p>// A timeline of unforgettable moments</p>
   </footer>
 </div>
@@ -1751,75 +1810,130 @@
 <!-- PAGE 6: ABOUT -->
 <div class="page" id="page-about">
   <div class="page-header">
-    <div class="page-tag">Player Profile</div>
-    <h2>ABOUT ME</h2>
-    <p>The person behind the screen — who I am, how gaming became a passion, and what it means to me.</p>
+    <div class="page-tag">Find Me Online</div>
+    <h2>CONTACT & PROFILE</h2>
+    <p>Connect with me across platforms — find my accounts, send a message, or add me for a game.</p>
   </div>
 
-  <div class="about-layout">
-    <div class="about-card">
-      <div class="avatar">🎮</div>
-      <h3>TAHA MOHAMED</h3>
-      <div class="role">Hobbyist Gamer</div>
-      <div style="display:flex; flex-direction:column; gap:0.4rem; margin: 0.75rem 0 1rem;">
-        <div style="font-family:'Space Mono',monospace; font-size:0.68rem; background:rgba(0,255,178,0.07); border:1px solid rgba(0,255,178,0.2); border-radius:5px; padding:0.5rem 0.85rem; color:var(--neon); letter-spacing:1px;">
-          🎮 <span style="color:var(--muted);">PSN / Xbox ID:</span> &nbsp;Darkigh
+  <div style="padding: 3rem 4rem; display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem; align-items: start;">
+
+    <!-- PLAYER CARD -->
+    <div style="position: sticky; top: 80px; display: flex; flex-direction: column; gap: 1.25rem;">
+
+      <!-- Profile -->
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;">
+        <div style="height: 80px; background: linear-gradient(135deg, #001a10, #00261a, #001a33); position: relative;">
+          <div style="position:absolute; bottom:-38px; left:50%; transform:translateX(-50%); width:76px; height:76px; border-radius:50%; background: linear-gradient(135deg, var(--neon), var(--neon2)); display:flex; align-items:center; justify-content:center; font-size:2.2rem; border: 3px solid var(--dark2); box-shadow: 0 0 25px rgba(0,255,178,0.3);">🎮</div>
         </div>
-        <div style="font-family:'Space Mono',monospace; font-size:0.68rem; background:rgba(255,45,120,0.07); border:1px solid rgba(255,45,120,0.2); border-radius:5px; padding:0.5rem 0.85rem; color:var(--neon2); letter-spacing:1px;">
-          👾 <span style="color:var(--muted);">Alt ID:</span> &nbsp;MalcomX
+        <div style="padding: 2.75rem 1.5rem 1.75rem; text-align: center;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:3px;">TAHA MOHAMED</div>
+          <div style="font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--neon); letter-spacing:2px; text-transform:uppercase; margin: 0.25rem 0 1rem;">Hobbyist Gamer · PS & Xbox</div>
+          <p style="font-size:0.85rem; color:var(--muted); line-height:1.65;">Soulslike addict. Open world explorer. Night owl gamer. 7000+ hours across 160+ games and still going.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; justify-content:center; margin-top:1rem;">
+            <span class="badge">Soulslike Fan</span>
+            <span class="badge">Night Owl</span>
+            <span class="badge">Completionist</span>
+            <span class="badge">Lore Nerd</span>
+          </div>
         </div>
       </div>
-      <p>Passionate about gaming since childhood. Explorer of virtual worlds, collector of experiences, and forever chasing that next great story.</p>
-      <div class="badges">
-        <span class="badge">PS4 / PS5</span>
-        <span class="badge">Xbox</span>
-        <span class="badge">Soulslike Fan</span>
-        <span class="badge">Night Owl Gamer</span>
-        <span class="badge">Completionist</span>
+
+      <!-- Online Status -->
+      <div style="background: var(--card); border: 1px solid rgba(0,255,178,0.15); border-radius: 10px; padding: 1.1rem 1.4rem; display:flex; align-items:center; gap:0.85rem;">
+        <div style="width:10px; height:10px; border-radius:50%; background:var(--neon); box-shadow: 0 0 8px var(--neon); flex-shrink:0;"></div>
+        <div>
+          <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase;">Status</div>
+          <div style="font-size:0.88rem; color:var(--text); font-weight:500;">Online — Ready to play 🎮</div>
+        </div>
       </div>
+
     </div>
 
-    <div class="about-content">
-      <h2>THE STORY BEHIND THE SCREEN</h2>
-      <p>Hey, I'm <strong>Taha Mohamed</strong> — known online as <strong>Darkigh</strong> (or <strong>MalcomX</strong> depending on where you find me). Gaming has been a part of my life for as long as I can remember, and this site is my corner of the internet to show that off.</p>
-      <p>I play across both <strong>PlayStation and Xbox</strong> — 35 games and counting. From the brutal challenge of Dark Souls to the quiet dread of Little Nightmares, from Halo's legendary campaign to the chaotic streets of Need for Speed — I love it all.</p>
-      <p>This website is my way of documenting and sharing that passion — a personal archive of every game I've played, the memories I've made, and the worlds I've explored.</p>
-      <p>I'm drawn especially to <strong>Soulslike games and dark atmospheric titles</strong>. If a game punishes you, makes you feel something, or builds a world you can get lost in — that's my kind of game.</p>
+    <!-- ACCOUNTS & CONTACT -->
+    <div style="display:flex; flex-direction:column; gap:1.25rem;">
 
-      <div class="fav-list">
-        <h3>QUICK FACTS</h3>
-        <div class="fav-item">
-          <div class="fav-num">01</div>
-          <span>🌙</span>
-          <span>I do most of my gaming late at night when everything is quiet</span>
+      <!-- Section title -->
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:3px; color:var(--neon); padding-bottom:0.5rem; border-bottom:1px solid var(--border);">GAMING ACCOUNTS</div>
+
+      <!-- PSN -->
+      <div style="background:var(--card); border:1px solid rgba(0,70,180,0.25); border-radius:10px; padding:1.25rem 1.5rem; display:flex; align-items:center; gap:1.25rem; transition: all 0.25s;" onmouseover="this.style.borderColor='rgba(0,70,180,0.5)'" onmouseout="this.style.borderColor='rgba(0,70,180,0.25)'">
+        <div style="font-size:2rem; width:48px; text-align:center; flex-shrink:0;">🎮</div>
+        <div style="flex:1;">
+          <div style="font-family:'Space Mono',monospace; font-size:0.63rem; letter-spacing:2px; text-transform:uppercase; color:#5599ff; margin-bottom:0.2rem;">PlayStation Network</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:2px;">Dark_sh75</div>
+          <div style="font-size:0.8rem; color:var(--muted);">PS4 / PS5 — 14 games on platform</div>
         </div>
-        <div class="fav-item">
-          <div class="fav-num">02</div>
-          <span>📖</span>
-          <span>I read lore wikis even for games I haven't played yet</span>
+        <div style="font-family:'Space Mono',monospace; font-size:0.62rem; padding:4px 10px; border-radius:4px; background:rgba(0,70,180,0.15); color:#5599ff; border:1px solid rgba(0,70,180,0.3); white-space:nowrap;">PSN ID</div>
+      </div>
+
+      <!-- Xbox -->
+      <div style="background:var(--card); border:1px solid rgba(82,176,67,0.2); border-radius:10px; padding:1.25rem 1.5rem; display:flex; align-items:center; gap:1.25rem; transition: all 0.25s;" onmouseover="this.style.borderColor='rgba(82,176,67,0.45)'" onmouseout="this.style.borderColor='rgba(82,176,67,0.2)'">
+        <div style="font-size:2rem; width:48px; text-align:center; flex-shrink:0;">🟩</div>
+        <div style="flex:1;">
+          <div style="font-family:'Space Mono',monospace; font-size:0.63rem; letter-spacing:2px; text-transform:uppercase; color:#52b043; margin-bottom:0.2rem;">Xbox / Game Pass</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:2px;">dreakevill</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Xbox — 21 games on platform</div>
         </div>
-        <div class="fav-item">
-          <div class="fav-num">03</div>
-          <span>🎵</span>
-          <span>Game soundtracks are a significant part of my daily playlist</span>
+        <div style="font-family:'Space Mono',monospace; font-size:0.62rem; padding:4px 10px; border-radius:4px; background:rgba(82,176,67,0.12); color:#52b043; border:1px solid rgba(82,176,67,0.3); white-space:nowrap;">Gamertag</div>
+      </div>
+
+      <!-- Alt ID -->
+      <div style="background:var(--card); border:1px solid rgba(255,45,120,0.2); border-radius:10px; padding:1.25rem 1.5rem; display:flex; align-items:center; gap:1.25rem; transition: all 0.25s;" onmouseover="this.style.borderColor='rgba(255,45,120,0.45)'" onmouseout="this.style.borderColor='rgba(255,45,120,0.2)'">
+        <div style="font-size:2rem; width:48px; text-align:center; flex-shrink:0;">👾</div>
+        <div style="flex:1;">
+          <div style="font-family:'Space Mono',monospace; font-size:0.63rem; letter-spacing:2px; text-transform:uppercase; color:var(--neon2); margin-bottom:0.2rem;">Alternative ID</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:2px;">MalcomX</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Used across some platforms &amp; communities</div>
         </div>
-        <div class="fav-item">
-          <div class="fav-num">04</div>
-          <span>💀</span>
-          <span>I always choose the hardest difficulty on the second playthrough</span>
+        <div style="font-family:'Space Mono',monospace; font-size:0.62rem; padding:4px 10px; border-radius:4px; background:rgba(255,45,120,0.1); color:var(--neon2); border:1px solid rgba(255,45,120,0.3); white-space:nowrap;">Alt ID</div>
+      </div>
+
+      <!-- Divider -->
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:3px; color:var(--neon); padding-bottom:0.5rem; border-bottom:1px solid var(--border); margin-top:0.5rem;">FIND ME ON</div>
+
+      <!-- Social row -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+
+        <div style="background:var(--card); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:1.25rem; text-align:center; transition:all 0.25s; cursor:pointer;" onmouseover="this.style.borderColor='var(--border)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.transform='none'">
+          <div style="font-size:2rem; margin-bottom:0.6rem;">💬</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:2px; margin-bottom:0.2rem;">Discord</div>
+          <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--neon); letter-spacing:1px;">MalcomX</div>
         </div>
-        <div class="fav-item">
-          <div class="fav-num">05</div>
-          <span>🗺️</span>
-          <span>I explore every corner of a map before touching the main quest</span>
+
+        <div style="background:var(--card); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:1.25rem; text-align:center; transition:all 0.25s; cursor:pointer;" onmouseover="this.style.borderColor='var(--border)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.transform='none'">
+          <div style="font-size:2rem; margin-bottom:0.6rem;">🐦</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:2px; margin-bottom:0.2rem;">X / Twitter</div>
+          <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--neon); letter-spacing:1px;">@dark_sh5</div>
+        </div>
+
+        <div style="background:var(--card); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:1.25rem; text-align:center; transition:all 0.25s; cursor:pointer;" onmouseover="this.style.borderColor='var(--border)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.transform='none'">
+          <div style="font-size:2rem; margin-bottom:0.6rem;">📸</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:2px; margin-bottom:0.2rem;">Instagram</div>
+          <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--neon); letter-spacing:1px;">@dark_sh75</div>
+        </div>
+
+        <div style="background:var(--card); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:1.25rem; text-align:center; transition:all 0.25s; cursor:pointer;" onmouseover="this.style.borderColor='var(--border)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.transform='none'">
+          <div style="font-size:2rem; margin-bottom:0.6rem;">🎮</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:2px; margin-bottom:0.2rem;">Steam</div>
+          <div style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--neon); letter-spacing:1px;">Darkigh</div>
+        </div>
+
+      </div>
+
+      <!-- Add me note -->
+      <div style="background: rgba(0,255,178,0.04); border:1px dashed rgba(0,255,178,0.2); border-radius:10px; padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:center;">
+        <div style="font-size:1.5rem; flex-shrink:0;">💡</div>
+        <div style="font-size:0.85rem; color:var(--muted); line-height:1.65;">
+          Add me on PSN as <strong style="color:#5599ff">Dark_sh75</strong>, Xbox as <strong style="color:#52b043">dreakevill</strong>, or find me on Discord &amp; socials as <strong style="color:var(--neon2)">MalcomX</strong> / <strong style="color:var(--neon)">dark_sh75</strong>. Always down for a game!
         </div>
       </div>
+
     </div>
   </div>
 
   <footer>
-    <div class="f-logo">DARK<span style="color:var(--neon2)">IGH</span></div>
-    <p>// Thanks for visiting my gaming hobby site</p>
+    <div class="f-logo">READY<span style="color:var(--neon2)"> PLAYER</span></div>
+    <p>// Taha Mohamed · Darkigh · MalcomX</p>
   </footer>
 </div>
 
